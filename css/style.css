@@ -1,0 +1,446 @@
+:root {
+  --primary: #004d98;
+  --accent: #00d2ff;
+  --gold: #d4af37;
+  --gold-gradient: linear-gradient(
+    135deg,
+    #d4af37 0%,
+    #f9e29c 50%,
+    #b8860b 100%
+  );
+  --bg-dark: #0a0e17;
+  --card-bg: #161e2d;
+  --text-main: #ffffff;
+  --text-muted: #a0aec0;
+  --border: #2d3748;
+  --success: #48bb78;
+  --danger: #f56565;
+  --radius: 12px;
+  --transition: all 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  padding-bottom: 50px;
+}
+
+header {
+  background:
+    linear-gradient(rgba(0, 77, 152, 0.9), rgba(10, 14, 23, 1)),
+    url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
+  padding: 40px 20px;
+  text-align: center;
+  border-bottom: 3px solid var(--gold);
+}
+
+.header-flag {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.header-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header-sub {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  margin-top: 5px;
+}
+
+.phase-indicator {
+  margin-top: 15px;
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+.phase-dot {
+  width: 10px;
+  height: 10px;
+  background-color: var(--success);
+  border-radius: 50%;
+  margin-left: 10px;
+  box-shadow: 0 0 10px var(--success);
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: -25px auto 30px;
+  max-width: 600px;
+  padding: 0 15px;
+}
+
+.tab-btn {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  flex: 1;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--accent);
+  box-shadow: 0 4px 15px rgba(0, 77, 152, 0.4);
+}
+
+.tab-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-title {
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+  border-right: 5px solid var(--gold);
+  padding-right: 15px;
+}
+
+.groups-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+.group-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.group-header {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 12px 15px;
+  font-weight: bold;
+  border-bottom: 1px solid var(--border);
+  color: var(--gold);
+}
+
+.standings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.standings-table th,
+.standings-table td {
+  padding: 10px;
+  text-align: center;
+}
+
+.standings-table th {
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--text-muted);
+}
+
+.standings-table tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.rank-badge {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.8rem;
+}
+
+.rank-1 {
+  background: var(--gold);
+  color: black;
+  font-weight: bold;
+}
+.rank-2 {
+  background: silver;
+  color: black;
+}
+.pts-cell {
+  font-weight: bold;
+  color: var(--accent);
+}
+
+.match-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  transition: var(--transition);
+}
+
+.match-card:hover {
+  border-color: var(--accent);
+}
+
+.match-card.locked {
+  background: rgba(255, 255, 255, 0.03);
+  border-style: dashed;
+}
+
+.match-group-tag {
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  background: var(--primary);
+  font-size: 0.7rem;
+  padding: 2px 10px;
+  border-radius: 10px;
+}
+
+.match-date-tag {
+  position: absolute;
+  bottom: -10px;
+  left: 20px;
+  background: var(--border);
+  font-size: 0.7rem;
+  padding: 2px 10px;
+  border-radius: 10px;
+  color: var(--text-muted);
+}
+
+.team-name {
+  flex: 1;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.team-name.right {
+  text-align: left;
+}
+
+.score-inputs,
+.score-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #000;
+  padding: 5px 15px;
+  border-radius: 8px;
+  margin: 0 20px;
+}
+
+.score-display {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.score-input {
+  width: 45px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  color: white;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.score-input:focus {
+  outline: none;
+  color: var(--accent);
+}
+
+.round-title {
+  background: var(--primary);
+  padding: 15px;
+  border-radius: var(--radius);
+  margin: 30px 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.round-locked-badge {
+  background: var(--success);
+  font-size: 0.8rem;
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+
+#view-champion {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.trophy-icon {
+  font-size: 6rem;
+  display: block;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 20px var(--gold));
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.champion-name {
+  font-size: 4rem;
+  font-weight: 900;
+  color: var(--gold);
+  text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+  margin: 20px 0;
+}
+
+.btn-row {
+  display: flex;
+  gap: 15px;
+  margin-top: 40px;
+}
+
+.btn {
+  padding: 12px 25px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: bold;
+  border: none;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-primary {
+  background: var(--gold-gradient);
+  color: black;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid currentColor;
+}
+
+#toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 30px;
+  z-index: 1000;
+  opacity: 0;
+  transition: var(--transition);
+  pointer-events: none;
+}
+
+#toast.show {
+  opacity: 1;
+  bottom: 50px;
+}
+#toast.error {
+  background: var(--danger);
+}
+#toast.success {
+  background: var(--success);
+}
+
+@media (max-width: 768px) {
+  .match-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+  .team-name.right {
+    text-align: center;
+  }
+  .header-title {
+    font-size: 1.8rem;
+  }
+  .btn-row {
+    flex-direction: column;
+  }
+}
+
+.score-input {
+  font-variant-numeric: tabular-nums;
+  -webkit-font-feature-settings: "tnum";
+  font-feature-settings: "tnum";
+  unicode-bidi: plaintext;
+}
+
+input[type="number"] {
+  font-family: Arial, sans-serif;
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="header-flag">
+        <span class="flag">US</span>
+        <span class="flag">CA</span>
+        <span class="flag">MX</span>
+      </div>
+      <div class="header-title">World Cup 2026</div>
+      <div class="header-sub">Tournament Manager · June 8 – July 19</div>
+      <div class="phase-indicator">
+        <span class="phase-dot"></span><span id="phase-label">Group Stage</span>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button
+        class="tab-btn active"
+        onclick="showView('groups')"
+        id="tab-groups"
+      >
+        ⚽ Groups
+      </button>
+      <button
+        class="tab-btn"
+        onclick="showView('knockout')"
+        id="tab-knockout"
+        disabled
+      >
+        🏆 Knockout rounds
+      </button>
+      <button
+        class="tab-btn"
+        onclick="showView('champion')"
+        id="tab-champion"
+        disabled
+      >
+        🥇 Champion
+      </button>
+    </div>
+
+    <main>
+      <div class="view active" id="view-groups">
+        <div class="section-title">Group stage</div>
+        <div class="groups-grid" id="standings-container"></div>
+        <div class="matches-section">
+          <div class="matches-title">All group matches</div>
+          <div id="group-matches-container"></div>
+        </div>
+        <div class="btn-row">
+          <button
+            class="btn btn-primary"
+            id="btn-finish-groups"
+            onclick="finishGroupStage()"
+          >
+            🔒 Closing of the group stage
+          </button>
+          <button class="btn btn-ghost btn-danger" onclick="resetTournament()">
+            ↺ reformat
+          </button>
+        </div>
+      </div>
+
+      <div class="view" id="view-knockout">
+        <div class="section-title">Knockout rounds</div>
+        <div id="knockout-container"></div>
+        <div class="btn-row">
+          <button class="btn btn-ghost btn-danger" onclick="resetTournament()">
+            ↺ reformat
+          </button>
+        </div>
+      </div>
+
+      <div class="view" id="view-champion">
+        <span class="trophy-icon">🏆</span>
+        <div class="champion-label">World cup champion FIFA 2026</div>
+        <div class="champion-name" id="champion-name">—</div>
+        <div class="champion-sub">He won the World cup FIFA 2026</div>
+        <div class="confetti-row">🎉🌟🎊⭐🎉</div>
+        <div class="btn-row" style="justify-content: center; margin-top: 32px">
+          <button class="btn btn-danger" onclick="resetTournament()">
+            ↺ reformat
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <div id="toast"></div>
+
+    <script src="./js/main.js"></script>
+  </body>
+</html>
